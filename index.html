@@ -8,13 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-page="login">
-  
-  <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="navbar-container">
-      <div class="navbar-brand"></div>
-    </div>
-  </nav>
 
   <!-- MAIN CONTENT - CENTERED -->
   <main class="container-center">
@@ -72,68 +65,78 @@
   </main>
 
   <!-- MODAL: Lupa Password -->
-  <dialog id="forgotModal" class="modal">
-    <form method="dialog" class="modal-content">
-      <h3 style="margin: 0 0 20px; text-align: center;">Lupa Password</h3>
-      
-      <label>
-        <span>Email</span>
-        <input 
-          class="input" 
-          id="resetEmail" 
-          type="email">
-      </label>
-      
-      <div class="btn-row" style="margin-top: 20px;">
-        <button class="btn btn-muted" data-close="forgotModal" type="button">
-          <span>Batal</span>
-        </button>
-        <button class="btn btn-primary" data-close="forgotModal" type="button">
-          <span>Kirim Link Reset</span>
-        </button>
+  <dialog id="forgotModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Lupa Password</h3>
+        <button class="modal-close" data-close="forgotModal" type="button">×</button>
       </div>
-    </form>
+      
+      <form method="dialog">
+        <label>
+          <span>Email</span>
+          <input 
+            class="input" 
+            id="resetEmail" 
+            type="email"
+            placeholder="Masukkan email Anda">
+        </label>
+        
+        <div class="btn-row" style="margin-top: 20px;">
+          <button class="btn btn-muted" data-close="forgotModal" type="button">
+            <span>Batal</span>
+          </button>
+          <button class="btn btn-primary" data-close="forgotModal" type="button">
+            <span>Kirim Link Reset</span>
+          </button>
+        </div>
+      </form>
+    </div>
   </dialog>
 
   <!-- MODAL: Daftar Akun -->
-  <dialog id="registerModal" class="modal">
-    <form 
-      method="dialog" 
-      class="modal-content" 
-      id="registerForm" 
-      autocomplete="off">
-      
-      <h3 style="margin: 0 0 20px; text-align: center;">Daftar Akun Baru</h3>
-      
-      <label>
-        <span>Nama Lengkap</span>
-        <input class="input" id="regName">
-      </label>
-      
-      <label>
-        <span>Email</span>
-        <input class="input" id="regEmail" type="email">
-      </label>
-      
-      <label>
-        <span>Password</span>
-        <input class="input" id="regPass" type="password">
-      </label>
-      
-      <label>
-        <span>Ulangi Password</span>
-        <input class="input" id="regPass2" type="password">
-      </label>
-      
-      <div class="btn-row" style="margin-top: 20px;">
-        <button class="btn btn-muted" data-close="registerModal" type="button">
-          <span>Batal</span>
-        </button>
-        <button class="btn btn-primary" data-close="registerModal" type="button">
-          <span>Daftar</span>
-        </button>
+  <dialog id="registerModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Daftar Akun Baru</h3>
+        <button class="modal-close" data-close="registerModal" type="button">×</button>
       </div>
-    </form>
+      
+      <form 
+        method="dialog" 
+        id="registerForm" 
+        autocomplete="off">
+        
+        <label>
+          <span>Nama Lengkap</span>
+          <input class="input" id="regName" placeholder="Masukkan nama lengkap">
+        </label>
+        
+        <label>
+          <span>Email</span>
+          <input class="input" id="regEmail" type="email" placeholder="Masukkan email">
+        </label>
+        
+        <label>
+          <span>Password</span>
+          <input class="input" id="regPass" type="password" placeholder="Masukkan password">
+        </label>
+        
+        <label>
+          <span>Ulangi Password</span>
+          <input class="input" id="regPass2" type="password" placeholder="Ulangi password">
+        </label>
+        
+        <div class="btn-row" style="margin-top: 20px;">
+          <button class="btn btn-muted" data-close="registerModal" type="button">
+            <span>Batal</span>
+          </button>
+          <button class="btn btn-primary" data-close="registerModal" type="button">
+            <span>Daftar</span>
+          </button>
+        </div>
+      </form>
+    </div>
   </dialog>
 
   <!-- SCRIPTS -->

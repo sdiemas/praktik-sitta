@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body data-page="stok">
-  <!-- NAVBAR lengkap (tanpa teks brand) -->
+  <!-- NAVBAR lengkap -->
   <nav class="navbar">
     <div class="navbar-container">
       <div class="navbar-brand"></div>
@@ -37,75 +37,78 @@
   </nav>
 
   <main class="container">
-    <!-- Layout Grid: Tabel Kiri, Form Kanan -->
-    <div class="stok-layout">
-      
-      <!-- Tabel Daftar Stok (Kiri) -->
-      <section class="section">
-        <div class="table-head">
-          <h2>Daftar Stok Bahan Ajar</h2>
+    <!-- Tabel Daftar Stok Full Width -->
+    <section class="section">
+      <div class="table-head">
+        <h2>Daftar Stok Bahan Ajar</h2>
+        <div class="table-head-actions">
           <input class="input input-search" id="stok-q" placeholder="Cari nama/kode/jenis/lokasi...">
+          <button class="btn btn-primary" id="btnTambahStok" type="button">+ Tambah Data Baru</button>
         </div>
-        <div class="table-wrap">
-          <table class="tbl">
-            <thead>
-              <tr>
-                <th>Cover</th>
-                <th>Kode Lokasi</th>
-                <th>Kode Barang</th>
-                <th>Nama Barang</th>
-                <th>Jenis</th>
-                <th>Edisi</th>
-                <th>Stok</th>
-              </tr>
-            </thead>
-            <tbody id="stok-body"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Form Tambah Stok (Kanan) -->
-      <section class="section narrow">
-        <h2>Tambah Stok Bahan Ajar</h2>
-        <form id="stok-form" autocomplete="off">
-          <label>
-            <span>Kode Lokasi</span>
-            <input class="input" id="stok-inLokasi" placeholder="Masukkan Kode Lokasi">
-          </label>
-          <label>
-            <span>Kode Barang</span>
-            <input class="input" id="stok-inKode" placeholder="Masukkan Kode Barang">
-          </label>
-          <label>
-            <span>Nama Barang</span>
-            <input class="input" id="stok-inNama" placeholder="Masukkan Nama Barang">
-          </label>
-          <label>
-            <span>Jenis Barang</span>
-            <input class="input" id="stok-inJenis" placeholder="Masukkan Jenis Barang">
-          </label>
-          <label>
-            <span>Edisi</span>
-            <input class="input" id="stok-inEdisi" type="number" placeholder="Edisi">
-          </label>
-          <label>
-            <span>Stok</span>
-            <input class="input" id="stok-inStok" type="number" placeholder="Stok">
-          </label>
-          <label>
-            <span>Cover</span>
-            <input class="file" id="stok-inCoverFile" type="file" accept="image/*">
-          </label>
-          <div class="btn-row">
-            <button class="btn btn-primary" type="submit">Tambah</button>
-            <button class="btn btn-muted" type="reset">Reset</button>
-          </div>
-          <div id="stokMsg" class="panel error hidden sp-top"></div>
-        </form>
-      </section>
-
-    </div>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Cover</th>
+              <th>Kode Lokasi</th>
+              <th>Kode Barang</th>
+              <th>Nama Barang</th>
+              <th>Jenis</th>
+              <th>Edisi</th>
+              <th>Stok</th>
+            </tr>
+          </thead>
+          <tbody id="stok-body"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
+
+  <!-- Modal Form Tambah Stok -->
+  <dialog id="modalTambahStok">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Tambah Stok Bahan Ajar</h3>
+        <button class="modal-close" id="closeModalStok" type="button">×</button>
+      </div>
+      <form id="stok-form" autocomplete="off">
+        <label>
+          <span>Kode Lokasi</span>
+          <input class="input" id="stok-inLokasi" placeholder="Masukkan kode lokasi" required>
+        </label>
+        <label>
+          <span>Kode Barang</span>
+          <input class="input" id="stok-inKode" placeholder="Masukkan kode barang" required>
+        </label>
+        <label>
+          <span>Nama Barang</span>
+          <input class="input" id="stok-inNama" placeholder="Masukkan nama barang " required>
+        </label>
+        <label>
+          <span>Jenis Barang</span>
+          <input class="input" id="stok-inJenis" placeholder="Masukkan jenis barang" required>
+        </label>
+        <label>
+          <span>Edisi</span>
+          <input class="input" id="stok-inEdisi" type="number" placeholder="" min="1" required>
+        </label>
+        <label>
+          <span>Stok</span>
+          <input class="input" id="stok-inStok" type="number" placeholder="" min="0" required>
+        </label>
+        <label>
+          <span>Cover</span>
+          <input class="file" id="stok-inCoverFile" type="file" accept="image/*">
+        </label>
+        <div id="stokMsg" class="panel error hidden"></div>
+        <div class="btn-row" style="margin-top: 20px;">
+          <button class="btn btn-primary" type="submit">Simpan</button>
+          <button class="btn btn-muted" type="button" id="btnBatalStok">Batal</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
   <!-- Lightbox preview -->
   <div id="lb" class="lightbox">
